@@ -1,72 +1,57 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { useConference } from '@/context/ConferenceContext';
 import Reveal from './Reveal';
 
 export default function About() {
-  const [currentSlide, setCurrentSlide] = useState(0);
   const data = useConference();
   const about = data.about || ({} as any);
-  const slides: string[] = Array.isArray(about.slides) && about.slides.length > 0
+  const rawSlides: string[] = Array.isArray(about.slides) && about.slides.length > 0
     ? about.slides
-    : ['/assets/Main-Session_Harshit-scaled-2.jpg', '/assets/VAL00001-scaled-2.jpg'];
-
-  useEffect(() => {
-    if (slides.length <= 1) return;
-    const timer = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 5500);
-    return () => clearInterval(timer);
-  }, [slides.length]);
+    : [
+        '/assets/Main-Session_Harshit-scaled-2.jpg',
+        '/assets/VAL00001-scaled-2.jpg',
+        '/assets/FTT_Mumabi.jpg',
+        '/assets/Singing-scaled.jpg',
+      ];
+  const images = rawSlides.slice(0, 4);
 
   return (
     <section id="about" className="w-full bg-[#F5F1E8] text-[#171717] py-24 lg:py-32 px-6 sm:px-10">
       <div className="max-w-[1360px] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left: Split-Image Editorial Frame */}
+          {/* Left: 4-in-1 Editorial Collage Grid */}
           <Reveal className="lg:col-span-6">
-            <div className="relative">
-              <div className="relative aspect-[4/3] lg:aspect-[5/4] w-full overflow-hidden bg-[#171717] border border-[#171717]/10">
-                {slides.map((src, idx) => (
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
+              {images.map((src, idx) => (
+                <div
+                  key={idx}
+                  className={`relative overflow-hidden bg-[#171717] border border-[#171717]/10 group ${
+                    images.length === 1
+                      ? 'col-span-2 aspect-[4/3]'
+                      : images.length === 3 && idx === 0
+                      ? 'col-span-2 aspect-[16/9]'
+                      : 'aspect-[4/3]'
+                  }`}
+                >
                   <img
-                    key={idx}
                     src={src}
                     alt={`AIPC Conference Fellowship ${idx + 1}`}
-                    className={`absolute inset-0 w-full h-full object-cover transition-all duration-1000 ease-out ${
-                      idx === currentSlide
-                        ? 'opacity-100 scale-100'
-                        : 'opacity-0 scale-105 pointer-events-none'
-                    }`}
+                    className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     loading="lazy"
                   />
-                ))}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#171717]/40 via-transparent to-transparent pointer-events-none" />
-              </div>
-
-              {/* Minimal Slide Indicators */}
-              {slides.length > 1 && (
-                <div className="flex items-center justify-between mt-4 pt-3 border-t border-[#171717]/10">
-                  <span className="text-[11px] uppercase tracking-[0.2em] text-[#171717]/60 font-medium">
-                    Equip Indian Churches
-                  </span>
-                  <div className="flex items-center gap-2">
-                    {slides.map((_, idx) => (
-                      <button
-                        key={idx}
-                        type="button"
-                        onClick={() => setCurrentSlide(idx)}
-                        aria-label={`Slide ${idx + 1}`}
-                        className={`h-1.5 transition-all duration-300 ${
-                          idx === currentSlide
-                            ? 'w-7 bg-[#A58A61]'
-                            : 'w-2 bg-[#171717]/20 hover:bg-[#171717]/40'
-                        }`}
-                      />
-                    ))}
-                  </div>
+                  <div className="absolute inset-0 bg-[#171717]/10 group-hover:bg-transparent transition-colors duration-300 pointer-events-none" />
                 </div>
-              )}
+              ))}
+            </div>
+            <div className="mt-4 pt-3 border-t border-[#171717]/10 flex items-center justify-between">
+              <span className="text-[11px] uppercase tracking-[0.2em] text-[#171717]/60 font-medium">
+                Equip Indian Churches
+              </span>
+              <span className="text-[11px] uppercase tracking-[0.2em] text-[#A58A61] font-semibold">
+                Fellowship &amp; Word
+              </span>
             </div>
           </Reveal>
 
