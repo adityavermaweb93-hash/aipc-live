@@ -110,7 +110,7 @@ export default function MediaView({
         <h2 className="text-sm font-semibold text-[#171717]">Speaker Portraits</h2>
         {list.length === 0 ? (
           <p className="text-xs text-[#171717]/60">
-            No individual speaker cards configured yet. Add speakers in Conference Management &rarr; Speakers.
+            No individual speaker cards configured yet. Add speakers in Conference &rarr; Speakers.
           </p>
         ) : (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">

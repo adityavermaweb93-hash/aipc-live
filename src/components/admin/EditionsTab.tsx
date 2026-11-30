@@ -199,7 +199,7 @@ export default function EditionsTab({ onSelectEditionToEdit, showToast }: Editio
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-white p-4 border border-[#c3c4c7] shadow-sm">
         <div>
           <h2 className="text-base font-bold text-[#1d2327]">
-            Conference Editions Management
+            Conference Editions
           </h2>
           <p className="text-xs text-[#646970]">
             Manage biennial conference editions (AIPC 2025, 2027, 2029, 2031). Create, duplicate, preview, or publish the active edition with zero downtime.

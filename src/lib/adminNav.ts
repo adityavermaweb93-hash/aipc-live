@@ -60,7 +60,7 @@ export const ADMIN_NAV_CATEGORIES: NavCategory[] = [
   },
   {
     id: 'website',
-    label: 'Website Management',
+    label: 'Website',
     iconName: 'Globe',
     requiredRole: 'EDITOR',
     subGroups: [
@@ -154,7 +154,7 @@ export const ADMIN_NAV_CATEGORIES: NavCategory[] = [
   },
   {
     id: 'conference',
-    label: 'Conference Management',
+    label: 'Conference',
     iconName: 'CalendarDays',
     requiredRole: 'EDITOR',
     items: [
@@ -218,7 +218,7 @@ export const ADMIN_NAV_CATEGORIES: NavCategory[] = [
   },
   {
     id: 'registrations',
-    label: 'Registration Management',
+    label: 'Registrations',
     iconName: 'Users',
     requiredRole: 'REGISTRATION_MANAGER',
     items: [
@@ -274,7 +274,7 @@ export const ADMIN_NAV_CATEGORIES: NavCategory[] = [
   },
   {
     id: 'media',
-    label: 'Media Management',
+    label: 'Media',
     iconName: 'Image',
     requiredRole: 'MEDIA_MANAGER',
     items: [

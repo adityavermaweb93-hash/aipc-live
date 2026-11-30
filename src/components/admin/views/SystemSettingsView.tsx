@@ -19,14 +19,14 @@ const ROLES_MATRIX = [
   {
     role: 'Super Admin',
     key: 'SUPER_ADMIN',
-    description: 'Complete access to all CMS modules, user management, payment settings, and audit logs.',
-    permissions: ['Dashboard', 'Website Management', 'Conference Management', 'Registrations & Payments', 'Media Library', 'Partners & FAQs', 'System Settings & Users'],
+    description: 'Complete access to all CMS modules, user administration, payment settings, and audit logs.',
+    permissions: ['Dashboard', 'Website', 'Conference', 'Registrations & Payments', 'Media Library', 'Partners & FAQs', 'System Settings & Users'],
   },
   {
     role: 'Editor',
     key: 'EDITOR',
-    description: 'Website content management across homepage sections, speakers, schedule, FAQs, and media.',
-    permissions: ['Dashboard (Read)', 'Website Management', 'Conference Management', 'Media Library', 'Partners & FAQs', 'Website Settings'],
+    description: 'Website content editing across homepage sections, speakers, schedule, FAQs, and media.',
+    permissions: ['Dashboard (Read)', 'Website', 'Conference', 'Media Library', 'Partners & FAQs', 'Website Settings'],
   },
   {
     role: 'Registration Manager',
