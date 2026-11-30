@@ -1,128 +1,99 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { Plus, ArrowRight } from 'lucide-react';
 import { useConference } from '@/context/ConferenceContext';
+import Reveal from './Reveal';
 
 export default function Faq() {
   const data = useConference();
-  const faq = data.faq;
+  const faq = data.faq || ({} as any);
+  const col1 = Array.isArray(faq.column1) ? faq.column1 : [];
+  const col2 = Array.isArray(faq.column2) ? faq.column2 : [];
   const [openItems, setOpenItems] = useState<{ [key: string]: boolean }>({});
 
   const toggle = (id: string) => {
     setOpenItems((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
+  const renderColumn = (items: any[], prefix: string) => (
+    <div className="w-full divide-y divide-[#171717]/12 border-t border-b border-[#171717]/12">
+      {items.map((item: any, idx: number) => {
+        const id = `${prefix}-${idx}`;
+        const isOpen = !!openItems[id];
+
+        return (
+          <div key={id} className="w-full">
+            <button
+              type="button"
+              onClick={() => toggle(id)}
+              className="w-full py-6 flex justify-between items-center gap-5 text-left focus:outline-none group"
+              aria-expanded={isOpen}
+            >
+              <span className="font-serif text-lg sm:text-[19px] font-semibold text-[#171717] leading-snug group-hover:text-[#A58A61] transition-colors">
+                {item.question}
+              </span>
+              <span
+                className={`text-[#A58A61] transition-transform duration-300 shrink-0 ${
+                  isOpen ? 'rotate-45' : 'rotate-0'
+                }`}
+              >
+                <Plus className="w-5 h-5 stroke-[1.75]" />
+              </span>
+            </button>
+
+            <div
+              className={`grid transition-all duration-300 ease-out ${
+                isOpen ? 'grid-rows-[1fr] opacity-100 pb-6' : 'grid-rows-[0fr] opacity-0'
+              }`}
+            >
+              <div className="overflow-hidden">
+                <div
+                  className="text-[#171717]/75 text-sm sm:text-[15px] leading-[1.8] faq-content"
+                  dangerouslySetInnerHTML={{ __html: item.answerHtml }}
+                />
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+
   return (
     <section
       id="faq"
-      className="w-full bg-black text-white py-20 sm:py-24 px-5 flex flex-col items-center"
+      className="w-full bg-[#F5F1E8] text-[#171717] py-24 lg:py-32 px-6 sm:px-10 border-b border-[#171717]/10"
     >
-      <div className="max-w-[1200px] w-full flex flex-col items-center">
-        {/* Header */}
-        <div className="text-center mb-14">
-          <span className="text-[#7F0401] uppercase tracking-[4px] text-[11px] font-extrabold mb-3 block">
-            {faq.subTitle}
-          </span>
-          <h2
-            className="text-[32px] sm:text-[46px] md:text-[57px] font-extrabold text-white leading-[1.1] tracking-tight"
-            style={{ fontFamily: "'Playfair Display', serif" }}
-          >
-            {faq.titlePre}
-            <span className="text-[#7F0401] italic">{faq.titleSpan}</span>
-          </h2>
-          <div className="w-[45px] h-[3px] bg-[#7F0401] mx-auto mt-5" />
-        </div>
-
-        {/* FAQ Grid: 2 Columns */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-14 gap-y-0 w-full items-start">
-          {/* Column 1 */}
-          <div className="w-full">
-            {faq.column1.map((item, idx) => {
-              const id = `col1-${idx}`;
-              const isOpen = !!openItems[id];
-
-              return (
-                <div
-                  key={id}
-                  className="border-b border-white/10 w-full"
-                >
-                  <button
-                    onClick={() => toggle(id)}
-                    className="w-full py-6 flex justify-between items-center text-left focus:outline-none group"
-                  >
-                    <span className="text-[17px] sm:text-[18px] font-bold text-white pr-5 leading-snug group-hover:text-gray-200 transition-colors">
-                      {item.question}
-                    </span>
-                    <span
-                      className={`text-[#7F0401] text-2xl font-light transition-transform duration-300 shrink-0 ${
-                        isOpen ? 'rotate-45' : 'rotate-0'
-                      }`}
-                    >
-                      +
-                    </span>
-                  </button>
-
-                  {isOpen && (
-                    <div className="pb-6 text-[#aaaaaa] text-[14px] sm:text-[15px] leading-relaxed faq-content">
-                      <div
-                        dangerouslySetInnerHTML={{ __html: item.answerHtml }}
-                      />
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+      <div className="max-w-[1200px] mx-auto">
+        <Reveal>
+          <div className="text-center mb-16">
+            <span className="text-[#A58A61] uppercase tracking-[0.35em] text-[11px] font-semibold mb-3 block">
+              {faq.subTitle || "FAQ'S"}
+            </span>
+            <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#171717] leading-[1.1] tracking-tight">
+              {faq.titlePre || 'Common '}
+              <span className="text-[#A58A61] italic">{faq.titleSpan || 'Questions'}</span>
+            </h2>
+            <div className="w-12 h-[1px] bg-[#A58A61] mx-auto mt-6" />
           </div>
+        </Reveal>
 
-          {/* Column 2 */}
-          <div className="w-full">
-            {faq.column2.map((item, idx) => {
-              const id = `col2-${idx}`;
-              const isOpen = !!openItems[id];
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-14 gap-y-8 items-start">
+          {renderColumn(col1, 'col1')}
+          {renderColumn(col2, 'col2')}
+        </div>
 
-              return (
-                <div
-                  key={id}
-                  className="border-b border-white/10 w-full"
-                >
-                  <button
-                    onClick={() => toggle(id)}
-                    className="w-full py-6 flex justify-between items-center text-left focus:outline-none group"
-                  >
-                    <span className="text-[17px] sm:text-[18px] font-bold text-white pr-5 leading-snug group-hover:text-gray-200 transition-colors">
-                      {item.question}
-                    </span>
-                    <span
-                      className={`text-[#7F0401] text-2xl font-light transition-transform duration-300 shrink-0 ${
-                        isOpen ? 'rotate-45' : 'rotate-0'
-                      }`}
-                    >
-                      +
-                    </span>
-                  </button>
-
-                  {isOpen && (
-                    <div className="pb-6 text-[#aaaaaa] text-[14px] sm:text-[15px] leading-relaxed faq-content">
-                      <div
-                        dangerouslySetInnerHTML={{ __html: item.answerHtml }}
-                      />
-                    </div>
-                  )}
-                </div>
-              );
-            })}
+        {faq.moreFaqsUrl && (
+          <div className="mt-14 text-center">
+            <Link
+              href={faq.moreFaqsUrl}
+              className="inline-flex items-center gap-2.5 bg-[#171717] hover:bg-[#A58A61] text-white hover:text-[#171717] text-xs font-semibold uppercase tracking-[0.2em] py-4 px-9 transition-all duration-300"
+            >
+              <span>More FAQ&apos;s</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
-        </div>
-
-        {/* More FAQs Button */}
-        <div className="mt-14 text-center">
-          <Link
-            href={faq.moreFaqsUrl}
-            className="inline-block bg-[#7F0401] hover:bg-[#600000] text-white text-[13px] font-extrabold uppercase tracking-[2px] py-4 px-10 border-2 border-[#7F0401] hover:border-[#600000] transition-all duration-300"
-            style={{ borderRadius: 0 }}
-          >
-            More FAQ's
-          </Link>
-        </div>
+        )}
       </div>
     </section>
   );

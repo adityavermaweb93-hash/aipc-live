@@ -1,17 +1,17 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --primary-red: #cc0000;
-  --brand-maroon: #801b0d;
-  --countdown-bg: #7F0401;
-  --primary-red-hover: #ff0000;
-  --bg-dark: #0a0a0a;
-  --text-main: #ffffff;
-  --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  --bg-charcoal: #171717;
+  --bg-ivory: #F5F1E8;
+  --accent-gold: #A58A61;
+  --accent-gold-dark: #8B724C;
+  --bg-white: #FFFFFF;
+  --text-charcoal: #171717;
+  --transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
@@ -19,12 +19,14 @@ html {
 }
 
 body {
-  font-family: 'DM Sans', sans-serif;
-  background-color: #FAFBFC;
-  color: #1a1a1a;
+  font-family: 'Inter', 'DM Sans', system-ui, -apple-system, sans-serif;
+  background-color: #FFFFFF;
+  color: #171717;
   margin: 0;
   padding: 0;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* Custom Scrollbar */
@@ -32,10 +34,29 @@ body {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: #171717;
 }
 ::-webkit-scrollbar-thumb {
-  background: #7F0401;
+  background: #A58A61;
+}
+
+/* Gentle Scroll Reveal */
+.reveal-base {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-base.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-base {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 /* Floating SNav Styles */
@@ -45,8 +66,9 @@ body {
   top: 50%;
   transform: translateY(-50%);
   z-index: 99999;
-  background: #7F0401;
-  border: none;
+  background: #171717;
+  border: 1px solid rgba(165, 138, 97, 0.35);
+  border-right: none;
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -54,12 +76,13 @@ body {
   justify-content: center;
   gap: 12px;
   padding: 16px 10px;
-  border-radius: 10px 0 0 10px;
-  box-shadow: -2px 0 14px rgba(127,4,1,0.4);
-  transition: background 0.3s ease;
+  border-radius: 6px 0 0 6px;
+  box-shadow: -4px 4px 20px rgba(0, 0, 0, 0.25);
+  transition: background 0.3s ease, border-color 0.3s ease;
 }
 .snav-btn:hover {
-  background: #9e0502;
+  background: #A58A61;
+  border-color: #A58A61;
 }
 .snav-icon {
   display: flex;
@@ -70,37 +93,39 @@ body {
 .snav-icon span {
   display: block;
   width: 14px;
-  height: 2px;
-  background: #fff;
+  height: 1.5px;
+  background: #F5F1E8;
   border-radius: 1px;
 }
 .snav-label {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .13em;
+  color: #F5F1E8;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   white-space: nowrap;
 }
 .snav-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0,0,0,0.3);
+  background: rgba(23, 23, 23, 0.55);
+  backdrop-filter: blur(4px);
   z-index: 99997;
 }
 .snav-modal {
   position: fixed;
-  right: 48px;
+  right: 52px;
   top: 50%;
   transform: translateY(-50%);
   z-index: 99998;
-  background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
-  width: 260px;
+  background: #FFFFFF;
+  border: 1px solid rgba(23, 23, 23, 0.1);
+  border-radius: 6px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+  width: 270px;
   padding: 8px 0;
 }
 .snav-modal::after {
@@ -111,11 +136,11 @@ body {
   transform: translateY(-50%);
   border-width: 8px 0 8px 9px;
   border-style: solid;
-  border-color: transparent transparent transparent #fff;
+  border-color: transparent transparent transparent #FFFFFF;
 }
 .snav-modal-head {
   padding: 12px 16px 10px;
-  border-bottom: 1px solid rgba(127,4,1,0.1);
+  border-bottom: 1px solid rgba(23, 23, 23, 0.08);
   margin-bottom: 3px;
   display: flex;
   align-items: center;
@@ -125,31 +150,30 @@ body {
 .snav-modal-head span {
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: .1em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #7F0401;
-  font-family: 'DM Sans', sans-serif;
+  color: #A58A61;
+  font-family: 'Inter', sans-serif;
 }
 .snav-register-btn {
   display: inline-block;
-  background: #7F0401;
-  color: #fff !important;
+  background: #171717;
+  color: #FFFFFF !important;
   font-size: 9px;
   font-weight: 700;
-  letter-spacing: .1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  font-family: 'DM Sans', sans-serif;
-  padding: 5px 10px;
-  border-radius: 6px;
+  font-family: 'Inter', sans-serif;
+  padding: 6px 12px;
+  border-radius: 2px;
   text-decoration: none !important;
   white-space: nowrap;
   line-height: 1.4;
   transition: all 0.2s;
 }
 .snav-register-btn:hover {
-  background: #9e0502;
-  transform: translateY(-1px);
-  box-shadow: 0 4px 10px rgba(127,4,1,0.2);
+  background: #A58A61;
+  color: #171717 !important;
 }
 .snav-modal ul {
   list-style: none;
@@ -157,7 +181,7 @@ body {
   padding: 0;
 }
 .snav-modal ul li {
-  border-bottom: 1px solid #f5f0f0;
+  border-bottom: 1px solid rgba(23, 23, 23, 0.05);
 }
 .snav-modal ul li:last-child {
   border-bottom: none;
@@ -166,35 +190,22 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 16px;
-  color: #444;
+  padding: 11px 16px;
+  color: #171717;
   text-decoration: none;
-  font-family: 'DM Sans', sans-serif;
+  font-family: 'Inter', sans-serif;
   font-size: 13px;
   font-weight: 500;
   transition: all 0.2s;
 }
 .snav-modal ul li a:hover {
-  color: #7F0401;
-  background: rgba(127,4,1,0.02);
+  color: #A58A61;
+  background: #F5F1E8;
   padding-left: 22px;
 }
 
-@media (max-width:1024px) {
+@media (max-width: 1024px) {
   .snav-btn {
-    top: 20px;
-    transform: none;
-    border-radius: 10px 0 0 10px;
-  }
-  .snav-modal {
-    right: auto;
-    top: auto;
-    transform: none;
-    width: 85vw;
-    max-width: 320px;
-    border-radius: 16px;
-  }
-  .snav-modal::after {
     display: none;
   }
 }

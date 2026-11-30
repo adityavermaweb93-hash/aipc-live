@@ -8,23 +8,31 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        editorial: {
+          charcoal: "#171717",
+          ivory: "#F5F1E8",
+          gold: "#A58A61",
+          goldDark: "#8B724C",
+          white: "#FFFFFF",
+          muted: "#6B6862",
+        },
         brand: {
-          maroon: "#801b0d",
-          red: "#7F0401",
-          brightRed: "#cc0000",
-          hoverRed: "#9e0502",
-          gold: "#c5a059",
-          dark: "#0a0a0a",
-          darkCard: "#0d0d0d",
-          bgLight: "#F7F5F3",
-          bgParchment: "#FDFCFB",
-        }
+          maroon: "#171717",
+          red: "#A58A61",
+          brightRed: "#A58A61",
+          hoverRed: "#8B724C",
+          gold: "#A58A61",
+          dark: "#171717",
+          darkCard: "#1F1F1F",
+          bgLight: "#F5F1E8",
+          bgParchment: "#FFFFFF",
+        },
       },
       fontFamily: {
-        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+        sans: ['"Inter"', '"DM Sans"', 'system-ui', 'sans-serif'],
         serif: ['"Playfair Display"', 'Georgia', 'serif'],
-        bebas: ['"Bebas Neue"', 'sans-serif'],
-      }
+        bebas: ['"Playfair Display"', 'Georgia', 'serif'],
+      },
     },
   },
   plugins: [],

@@ -66,7 +66,7 @@ export default function FloatingNav() {
           <div className="snav-modal-head">
             <span>Navigation Menu</span>
             <Link
-              href="/registration-2026"
+              href={data.hero?.registerBtnUrl || '/registration-2026'}
               className="snav-register-btn"
               onClick={close}
             >

@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { useConference } from '@/context/ConferenceContext';
 
 export default function Hero() {
@@ -14,123 +15,111 @@ export default function Hero() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const hero = data.hero || ({} as any);
+  const meta = data.meta || ({} as any);
+  const conferenceYear = meta.year || hero.mainHeading2 || '2029';
+  const brandAcronym = hero.mainHeading1 || meta.brandAcronym || 'AIPC';
+
   return (
-    <section className="relative min-h-screen w-full flex flex-col justify-end overflow-hidden bg-[#0a0a0a] z-10 pt-20">
-      {/* Background with Parallax */}
+    <section className="relative min-h-screen w-full flex flex-col justify-end overflow-hidden bg-[#171717] z-10 pt-24">
+      {/* Background Photograph with Subtle Parallax */}
       <div
-        className="absolute inset-[-5%] z-[1] bg-cover bg-center bg-no-repeat transition-opacity duration-1000 opacity-100"
+        className="absolute inset-[-4%] z-[1] bg-cover bg-center bg-no-repeat transition-opacity duration-1000"
         style={{
-          backgroundImage: `url('${data.hero.bgImage}')`,
-          transform: `translate3d(0, ${scrollY * 0.25}px, 0)`,
+          backgroundImage: `url('${hero.bgImage || '/assets/DSCF0834-scaled.jpg'}')`,
+          transform: `translate3d(0, ${Math.min(scrollY * 0.2, 160)}px, 0)`,
         }}
       />
 
-      {/* Gradient Overlay */}
-      <div className="absolute inset-0 z-[2] pointer-events-none bg-gradient-to-r from-[#0a0505f5] via-[#0a0505cc] to-[#0a05054d] md:bg-gradient-to-r max-md:bg-gradient-to-b max-md:from-[#0a0505e6] max-md:to-[#0a0505b3]" />
+      {/* Editorial Charcoal Overlay */}
+      <div className="absolute inset-0 z-[2] pointer-events-none bg-gradient-to-t from-[#171717] via-[#171717]/70 to-[#171717]/40" />
+      <div className="absolute inset-0 z-[2] pointer-events-none bg-gradient-to-r from-[#171717]/90 via-[#171717]/45 to-transparent" />
 
-      {/* Hero Content Container */}
-      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-12 lg:px-16 pb-16 sm:pb-24 pt-24 sm:pt-32 flex flex-col justify-end min-h-screen">
-        <div className="max-w-[1100px]">
+      {/* Hero Content */}
+      <div className="relative z-10 w-full max-w-[1360px] mx-auto px-6 sm:px-10 pb-14 sm:pb-20 pt-28 flex flex-col justify-end min-h-[calc(100vh-6rem)]">
+        <div className="max-w-[980px]">
           {/* Pre-title */}
-          <p className="text-[#cc0000] text-[11px] sm:text-[12px] uppercase tracking-[0.4em] font-extrabold mb-5 flex items-center max-md:justify-center">
-            <span className="hidden md:inline-block w-10 h-[3px] bg-[#cc0000] mr-4" />
-            {data.hero.preTitle}
+          <div className="flex items-center gap-4 mb-6">
+            <span className="w-10 h-[1px] bg-[#A58A61]" />
+            <p className="text-[#A58A61] text-[11px] sm:text-[12px] uppercase tracking-[0.32em] font-semibold">
+              {hero.preTitle || 'Organised By Equip Indian Churches'}
+            </p>
+          </div>
+
+          {/* AIPC + Year Kicker */}
+          <p className="text-[#F5F1E8]/90 font-serif text-2xl sm:text-3xl md:text-4xl tracking-[0.06em] uppercase mb-3">
+            {brandAcronym} <span className="text-[#A58A61]">{conferenceYear}</span>
           </p>
 
-          {/* Main Title Bebas Neue */}
+          {/* Primary Visual Focal Heading: EXILES */}
           <h1
-            className="text-white uppercase font-bold tracking-[0.03em] mb-3 leading-[0.88] drop-shadow-[0_15px_45px_rgba(0,0,0,0.8)] max-md:text-center"
-            style={{
-              fontFamily: "'Bebas Neue', sans-serif",
-              fontSize: 'clamp(64px, 13vw, 140px)',
-            }}
+            className="text-white font-serif font-semibold tracking-tight leading-[0.96] mb-5"
+            style={{ fontSize: 'clamp(52px, 9.5vw, 128px)' }}
           >
-            {data.hero.mainHeading1}
-            <span
-              className="inline-block rounded-full ml-1 align-baseline bg-[#920b0b] shadow-[0_0_5px_rgba(255,0,0,0.1)]"
-              style={{ width: '0.12em', height: '0.12em' }}
-            />
-            <br />
-            {data.meta.year || data.hero.mainHeading2}
+            {hero.subtitleHighlight || 'EXILES'}
           </h1>
 
-          {/* Subtitle Playfair */}
-          <p
-            className="text-white mt-6 mb-1 text-[2.2rem] sm:text-[2.8rem] lg:text-[3.2rem] drop-shadow-[0_2px_15px_rgba(0,0,0,0.6)] max-md:text-center"
-            style={{ fontFamily: "'Playfair Display', serif" }}
-          >
-            {data.hero.subtitlePre}
-            <span className="text-[#cc0000] italic">
-              {data.hero.subtitleHighlight}
-            </span>
-            {data.hero.subtitlePost}
+          {/* Subtitle: Expositions in 1 Peter */}
+          <p className="text-[#F5F1E8] font-serif italic text-xl sm:text-2xl md:text-3xl mb-3">
+            {hero.description || 'Expositions in 1 Peter'}
           </p>
 
-          {/* Description */}
-          <p className="text-white/90 text-[1.1rem] sm:text-[1.3rem] tracking-wide font-normal max-w-[600px] leading-relaxed max-md:text-center max-md:mx-auto">
-            {data.hero.description}
+          <p className="text-[#F5F1E8]/75 text-sm sm:text-base max-w-[560px] leading-relaxed font-normal">
+            {hero.tagline || 'A Conference for Indian Churches by Indians.'}
           </p>
-          <p className="text-white/80 text-[0.95rem] sm:text-[1rem] mt-1 max-md:text-center">
-            {data.hero.tagline}
-          </p>
+
+          {/* CTA Buttons */}
+          <div className="mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <Link
+              href={hero.registerBtnUrl || `/registration-${conferenceYear}`}
+              className="inline-flex items-center justify-center gap-2.5 bg-[#A58A61] hover:bg-white text-[#171717] text-xs font-semibold uppercase tracking-[0.22em] px-8 py-4 transition-all duration-300"
+            >
+              <span>{hero.registerBtnText || 'Register Now'}</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              href={hero.learnMoreBtnUrl || '#theme'}
+              className="inline-flex items-center justify-center border border-white/35 hover:border-[#A58A61] hover:bg-white/5 text-white text-xs font-semibold uppercase tracking-[0.22em] px-8 py-4 transition-all duration-300"
+            >
+              {hero.learnMoreBtnText === 'Learn More' ? 'Explore' : (hero.learnMoreBtnText || 'Explore')}
+            </Link>
+          </div>
         </div>
 
-        {/* Footer info & CTA buttons */}
-        <div className="mt-12 sm:mt-16 w-full">
-          <div className="flex flex-col md:flex-row items-center md:items-end justify-between gap-8">
-            {/* Info Bar */}
-            <div className="hidden sm:flex items-center gap-10">
-              <div>
-                <div className="text-[10px] sm:text-[11px] text-[#cc0000] uppercase tracking-[0.25em] font-bold mb-1">
-                  Dates
-                </div>
-                <div className="text-white/90 text-sm sm:text-base font-medium">
-                  {data.meta.dates}
-                </div>
+        {/* Bottom Editorial Metadata Bar */}
+        <div className="mt-14 sm:mt-16 pt-8 border-t border-white/15">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-10 max-w-4xl">
+            <div>
+              <div className="text-[10px] text-[#A58A61] uppercase tracking-[0.25em] font-semibold mb-1">
+                Dates
               </div>
-              <div className="w-[1px] h-8 bg-white/15" />
-              <div>
-                <div className="text-[10px] sm:text-[11px] text-[#cc0000] uppercase tracking-[0.25em] font-bold mb-1">
-                  Venue
-                </div>
-                <div className="text-white/90 text-sm sm:text-base font-medium">
-                  {data.meta.venueShort}
-                </div>
-              </div>
-              <div className="w-[1px] h-8 bg-white/15" />
-              <div>
-                <div className="text-[10px] sm:text-[11px] text-[#cc0000] uppercase tracking-[0.25em] font-bold mb-1">
-                  For
-                </div>
-                <div className="text-white/90 text-sm sm:text-base font-medium">
-                  {data.meta.forText}
-                </div>
+              <div className="text-white text-sm sm:text-base font-normal">
+                {meta.dates}
               </div>
             </div>
-
-            {/* Buttons Group */}
-            <div className="flex flex-col sm:flex-row items-center gap-4 w-full md:w-auto">
-              <Link
-                href={data.hero.registerBtnUrl}
-                className="w-full sm:w-auto text-center bg-[#cc0000] hover:bg-white text-white hover:text-black uppercase text-[12px] font-extrabold tracking-[0.25em] py-4 px-9 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_20px_rgba(204,0,0,0.4)]"
-                style={{ borderRadius: 0 }}
-              >
-                {data.hero.registerBtnText}
-              </Link>
-              <Link
-                href={data.hero.learnMoreBtnUrl}
-                className="w-full sm:w-auto text-center border-[1.5px] border-white/50 hover:bg-white text-white hover:text-black uppercase text-[12px] font-extrabold tracking-[0.25em] py-4 px-9 transition-all duration-300 hover:-translate-y-1"
-                style={{ borderRadius: 0 }}
-              >
-                {data.hero.learnMoreBtnText}
-              </Link>
+            <div>
+              <div className="text-[10px] text-[#A58A61] uppercase tracking-[0.25em] font-semibold mb-1">
+                Location
+              </div>
+              <div className="text-white text-sm sm:text-base font-normal">
+                {meta.venueShort}
+              </div>
+            </div>
+            <div>
+              <div className="text-[10px] text-[#A58A61] uppercase tracking-[0.25em] font-semibold mb-1">
+                Audience
+              </div>
+              <div className="text-white text-sm sm:text-base font-normal">
+                {meta.forText}
+              </div>
             </div>
           </div>
 
-          {/* Language Disclaimer */}
-          <p className="mt-8 text-[10px] sm:text-[11px] text-white/60 tracking-wider uppercase font-medium max-w-[850px] leading-relaxed max-md:text-center max-md:mx-auto whitespace-pre-line">
-            {data.meta.englishDisclaimer}
-          </p>
+          {meta.englishDisclaimer && (
+            <p className="mt-6 text-[10px] sm:text-[11px] text-white/55 tracking-[0.08em] uppercase leading-relaxed max-w-3xl whitespace-pre-line">
+              {meta.englishDisclaimer}
+            </p>
+          )}
         </div>
       </div>
     </section>

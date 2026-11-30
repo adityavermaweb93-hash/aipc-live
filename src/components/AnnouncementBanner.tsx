@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { X } from 'lucide-react';
 
 export interface AnnouncementItem {
   id: string;
@@ -30,44 +31,34 @@ export default function AnnouncementBanner() {
 
   const active = announcements[0];
   const badge = active.badgeText || 'Notice';
-  const isUrgent = badge.toLowerCase().includes('urgent');
 
   return (
-    <div
-      className={`relative z-[100001] px-4 py-2.5 text-xs border-b shadow-sm transition-all ${
-        isUrgent
-          ? 'bg-[#801b0d] text-white border-red-900'
-          : 'bg-[#1d2327] text-white border-white/10'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-        <div className="flex items-center gap-2 flex-wrap">
-          <span
-            className={`font-bold uppercase tracking-wider px-2 py-0.5 rounded text-[10px] ${
-              isUrgent ? 'bg-red-950 text-red-200' : 'bg-[#dba617] text-black'
-            }`}
-          >
+    <div className="relative z-[100001] px-4 py-2.5 text-xs bg-[#171717] text-[#F5F1E8] border-b border-[#A58A61]/30">
+      <div className="max-w-[1360px] mx-auto flex items-center justify-between gap-4">
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <span className="font-semibold uppercase tracking-[0.16em] px-2 py-0.5 bg-[#A58A61] text-[#171717] text-[10px]">
             {badge}
           </span>
           <span className="font-semibold">{active.title}:</span>
-          <span className="opacity-90">{active.content}</span>
+          <span className="text-[#F5F1E8]/85">{active.content}</span>
           {active.actionUrl && (
             <a
               href={active.actionUrl}
-              className="underline font-bold hover:opacity-80 transition-opacity ml-1.5"
+              className="underline text-[#A58A61] font-semibold hover:text-white transition-colors ml-1"
             >
-              {active.actionLabel || 'Learn More &rarr;'}
+              {active.actionLabel || 'Learn More →'}
             </a>
           )}
         </div>
 
         <button
+          type="button"
           onClick={() => setIsDismissed(true)}
-          className="text-sm font-bold opacity-75 hover:opacity-100 transition-opacity p-1"
+          className="text-[#F5F1E8]/70 hover:text-white transition-colors p-1"
           title="Dismiss notice"
           aria-label="Dismiss notice"
         >
-          ✕
+          <X className="w-4 h-4" />
         </button>
       </div>
     </div>

@@ -1,130 +1,136 @@
 import React from 'react';
 import Link from 'next/link';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 import { useConference } from '@/context/ConferenceContext';
+import Reveal from './Reveal';
 
 export default function Organisers() {
   const data = useConference();
-  const organisers = data.organisers;
+  const organisers = data.organisers || ({} as any);
 
   return (
-    <section className="w-full bg-white text-[#1a1a1a] py-24 px-6 border-b border-black/5">
+    <section id="organisers" className="w-full bg-white text-[#171717] py-24 lg:py-32 px-6 sm:px-10">
       <div className="max-w-[1200px] mx-auto">
         {/* Conference Organiser Section */}
-        <div className="mb-20">
-          <div className="text-center mb-12">
-            <span className="text-[#920b0b] text-[11px] uppercase tracking-[0.3em] font-extrabold mb-2 block">
-              {organisers.label}
-            </span>
-            <h2
-              className="text-3xl sm:text-5xl font-black text-gray-900 tracking-tight"
-              style={{ fontFamily: "'Playfair Display', serif" }}
-            >
-              {organisers.titlePre}
-              <em className="text-[#920b0b] not-italic italic">
-                {organisers.titleEm}
-              </em>
-            </h2>
-            <div className="w-10 h-[3px] bg-[#920b0b] mx-auto mt-4" />
-          </div>
-
-          {/* Organiser Card */}
-          <div className="max-w-2xl mx-auto bg-[#FAFBFC] border border-gray-100 p-8 sm:p-10 flex flex-col sm:flex-row items-center sm:items-start gap-6 shadow-sm hover:shadow-md transition-shadow duration-300">
-            <div className="w-24 h-24 shrink-0 bg-white p-3 border border-gray-100 flex items-center justify-center">
-              <img
-                src={organisers.organiser.logo}
-                alt={organisers.organiser.name}
-                className="max-w-full max-h-full object-contain"
-              />
+        <Reveal>
+          <div className="mb-20">
+            <div className="text-center mb-12">
+              <span className="text-[#A58A61] text-[11px] uppercase tracking-[0.35em] font-semibold mb-3 block">
+                {organisers.label || 'ORGANISED BY'}
+              </span>
+              <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#171717] tracking-tight">
+                {organisers.titlePre || 'Conference '}
+                <span className="text-[#A58A61] italic">
+                  {organisers.titleEm || 'Organiser'}
+                </span>
+              </h2>
+              <div className="w-12 h-[1px] bg-[#A58A61] mx-auto mt-5" />
             </div>
-            <div className="text-center sm:text-left">
-              <h3 className="text-xl font-bold text-gray-900 mb-2">
-                {organisers.organiser.name}
-              </h3>
-              <p className="text-gray-600 text-sm leading-relaxed mb-4">
-                {organisers.organiser.description}
-              </p>
-              <a
-                href={organisers.organiser.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#920b0b] hover:text-black font-semibold text-sm underline transition-colors"
-              >
-                {organisers.organiser.urlDisplay}
-              </a>
-            </div>
-          </div>
-        </div>
 
-        {/* Divider */}
-        <div className="w-full h-[1px] bg-gray-200/60 my-16 max-w-4xl mx-auto" />
-
-        {/* Partners Section */}
-        <div>
-          <div className="text-center mb-12 max-w-2xl mx-auto">
-            <span className="text-[#920b0b] text-[11px] uppercase tracking-[0.3em] font-extrabold mb-2 block">
-              {organisers.partnersLabel}
-            </span>
-            <h2
-              className="text-3xl sm:text-5xl font-black text-gray-900 tracking-tight mb-4"
-              style={{ fontFamily: "'Playfair Display', serif" }}
-            >
-              {organisers.partnersTitlePre}
-              <em className="text-[#920b0b] not-italic italic">
-                {organisers.partnersTitleEm}
-              </em>
-            </h2>
-            <div className="w-10 h-[3px] bg-[#920b0b] mx-auto mb-5" />
-            <p className="text-gray-500 text-sm leading-relaxed">
-              {organisers.partnersDescription}
-            </p>
-          </div>
-
-          {/* Partner Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-12">
-            {organisers.partnersList.map((partner, idx) => (
-              <div
-                key={idx}
-                className="bg-[#FAFBFC] border border-gray-100 p-8 flex flex-col sm:flex-row items-center sm:items-start gap-6 shadow-sm hover:shadow-md transition-shadow duration-300"
-              >
-                <div className="w-20 h-20 shrink-0 bg-white p-3 border border-gray-100 flex items-center justify-center">
+            {organisers.organiser && (
+              <div className="max-w-2xl mx-auto bg-[#F5F1E8]/60 border border-[#171717]/10 p-8 sm:p-10 flex flex-col sm:flex-row items-center sm:items-start gap-7 transition-all duration-300 hover:border-[#A58A61]/50">
+                <div className="w-24 h-24 shrink-0 bg-white p-3 border border-[#171717]/10 flex items-center justify-center">
                   <img
-                    src={partner.logo}
-                    alt={partner.name}
+                    src={organisers.organiser.logo}
+                    alt={organisers.organiser.name}
                     className="max-w-full max-h-full object-contain"
+                    loading="lazy"
                   />
                 </div>
                 <div className="text-center sm:text-left">
-                  <h3 className="text-lg font-bold text-gray-900 mb-1">
-                    {partner.name}
+                  <h3 className="font-serif text-2xl font-semibold text-[#171717] mb-2">
+                    {organisers.organiser.name}
                   </h3>
-                  <a
-                    href={partner.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[#920b0b] text-xs font-semibold block mb-3 hover:underline"
-                  >
-                    {partner.urlDisplay}
-                  </a>
-                  <p className="text-gray-600 text-xs sm:text-sm leading-relaxed">
-                    {partner.description}
+                  <p className="text-[#171717]/75 text-sm leading-relaxed mb-4">
+                    {organisers.organiser.description}
                   </p>
+                  {organisers.organiser.url && (
+                    <a
+                      href={organisers.organiser.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-[#A58A61] hover:text-[#171717] font-semibold text-xs uppercase tracking-[0.16em] transition-colors"
+                    >
+                      <span>{organisers.organiser.urlDisplay || organisers.organiser.url}</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  )}
                 </div>
               </div>
-            ))}
+            )}
           </div>
+        </Reveal>
 
-          {/* Know More Button */}
-          <div className="text-center">
-            <Link
-              href={organisers.knowMoreUrl}
-              className="inline-flex items-center gap-2 border border-[#920b0b] text-[#920b0b] hover:bg-[#920b0b] hover:text-white px-8 py-3 text-xs uppercase tracking-[0.2em] font-bold transition-all duration-300"
-              style={{ borderRadius: 0 }}
-            >
-              <span>Know More</span>
-              <span>→</span>
-            </Link>
+        <div className="w-full h-[1px] bg-[#171717]/10 my-16 max-w-4xl mx-auto" />
+
+        {/* Partners Section */}
+        <Reveal delayMs={100}>
+          <div>
+            <div className="text-center mb-12 max-w-2xl mx-auto">
+              <span className="text-[#A58A61] text-[11px] uppercase tracking-[0.35em] font-semibold mb-3 block">
+                {organisers.partnersLabel || 'PARTNERSHIPS'}
+              </span>
+              <h2 className="font-serif text-3xl sm:text-5xl font-semibold text-[#171717] tracking-tight mb-4">
+                {organisers.partnersTitlePre || 'Our '}
+                <span className="text-[#A58A61] italic">
+                  {organisers.partnersTitleEm || 'Partners'}
+                </span>
+              </h2>
+              <div className="w-12 h-[1px] bg-[#A58A61] mx-auto mb-5" />
+              <p className="text-[#171717]/70 text-sm sm:text-base leading-relaxed">
+                {organisers.partnersDescription}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto mb-12">
+              {(organisers.partnersList || []).map((partner: any, idx: number) => (
+                <div
+                  key={idx}
+                  className="bg-[#F5F1E8]/50 border border-[#171717]/10 p-8 flex flex-col sm:flex-row items-center sm:items-start gap-6 transition-all duration-300 hover:border-[#A58A61]/50 hover:bg-[#F5F1E8]"
+                >
+                  <div className="w-20 h-20 shrink-0 bg-white p-3 border border-[#171717]/10 flex items-center justify-center">
+                    <img
+                      src={partner.logo}
+                      alt={partner.name}
+                      className="max-w-full max-h-full object-contain"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="text-center sm:text-left">
+                    <h3 className="font-serif text-xl font-semibold text-[#171717] mb-1">
+                      {partner.name}
+                    </h3>
+                    {partner.url && (
+                      <a
+                        href={partner.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[#A58A61] hover:text-[#171717] text-xs font-medium block mb-3 hover:underline"
+                      >
+                        {partner.urlDisplay || partner.url}
+                      </a>
+                    )}
+                    <p className="text-[#171717]/75 text-sm leading-relaxed">
+                      {partner.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {organisers.knowMoreUrl && (
+              <div className="text-center">
+                <Link
+                  href={organisers.knowMoreUrl}
+                  className="inline-flex items-center gap-2.5 border border-[#171717]/25 hover:border-[#171717] hover:bg-[#171717] text-[#171717] hover:text-white px-8 py-3.5 text-xs uppercase tracking-[0.2em] font-semibold transition-all duration-300"
+                >
+                  <span>Know More</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            )}
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { Menu, X } from 'lucide-react';
 import { useConference } from '@/context/ConferenceContext';
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const data = useConference();
 
   useEffect(() => {
@@ -14,56 +16,109 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const navLinks = data.header?.navLinks || [
+    { label: 'ABOUT', href: '#about' },
+    { label: 'THEME', href: '#theme' },
+    { label: 'PRICING', href: '#pricing' },
+    { label: 'CONTACT', href: '/contact-us' },
+  ];
+  const registerHref = data.hero?.registerBtnUrl || `/registration-${data.meta?.year || '2026'}`;
+  const donationBtn = data.header?.donationBtn;
+
   return (
     <header
       id="header"
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         isScrolled
-          ? 'bg-black/90 backdrop-blur-md shadow-md py-3'
-          : 'bg-transparent py-5'
+          ? 'bg-[#171717]/95 backdrop-blur-md border-b border-white/10 shadow-lg py-3.5'
+          : 'bg-gradient-to-b from-[#171717]/80 via-[#171717]/35 to-transparent py-5'
       }`}
-      style={{ height: '80px', display: 'flex', alignItems: 'center' }}
     >
-      <div className="w-full max-w-[1400px] mx-auto px-6 sm:px-10 flex items-center justify-between">
+      <div className="w-full max-w-[1360px] mx-auto px-6 sm:px-10 flex items-center justify-between">
         {/* Site Logo */}
-        <div className="flex items-center">
-          <Link href="/" className="inline-block">
-            <img
-              src={data.header?.logo || '/assets/AIPC-White-1.png'}
-              alt="AIPC Logo"
-              className="h-[34px] sm:h-[38px] max-h-[42px] w-auto object-contain"
-              fetchPriority="high"
-            />
-          </Link>
-        </div>
+        <Link href="/" className="inline-flex items-center gap-3 group">
+          <img
+            src={data.header?.logo || '/assets/AIPC-White-1.png'}
+            alt="AIPC Logo"
+            className="h-[32px] sm:h-[36px] w-auto object-contain transition-opacity duration-300 group-hover:opacity-90"
+            fetchPriority="high"
+          />
+        </Link>
 
-        {/* Right Navigation & CTA */}
-        <div className="flex items-center gap-6 sm:gap-8">
-          {/* Menu Links */}
-          <nav className="hidden md:flex items-center gap-7">
-            {data.header.navLinks.map((link, idx) => (
+        {/* Desktop Navigation */}
+        <nav className="hidden lg:flex items-center gap-8">
+          {navLinks.map((link, idx) => (
+            <Link
+              key={idx}
+              href={link.href}
+              className="text-[#F5F1E8]/85 hover:text-[#A58A61] text-[12px] font-medium uppercase tracking-[0.18em] transition-colors duration-200"
+            >
+              {link.label}
+            </Link>
+          ))}
+          {donationBtn?.href && (
+            <Link
+              href={donationBtn.href}
+              className="text-[#F5F1E8]/85 hover:text-[#A58A61] text-[12px] font-medium uppercase tracking-[0.18em] transition-colors duration-200"
+            >
+              {donationBtn.label}
+            </Link>
+          )}
+        </nav>
+
+        {/* Desktop CTA + Mobile Toggle */}
+        <div className="flex items-center gap-3">
+          <Link
+            href={registerHref}
+            className="hidden sm:inline-flex items-center justify-center bg-[#A58A61] hover:bg-white text-[#171717] text-[11px] font-semibold uppercase tracking-[0.2em] px-6 py-2.5 transition-all duration-300"
+          >
+            Register
+          </Link>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 text-white border border-white/20 hover:border-[#A58A61] transition-colors"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          >
+            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Responsive Mobile Drawer */}
+      {mobileOpen && (
+        <div className="lg:hidden bg-[#171717] border-t border-white/10 px-6 py-6 shadow-2xl">
+          <nav className="flex flex-col space-y-4">
+            {navLinks.map((link, idx) => (
               <Link
                 key={idx}
                 href={link.href}
-                className="text-[#e1e8ed] hover:text-[#ff0400] text-[12px] font-bold uppercase tracking-wider transition-colors duration-200"
+                onClick={() => setMobileOpen(false)}
+                className="text-[#F5F1E8] hover:text-[#A58A61] text-sm font-medium uppercase tracking-[0.18em] py-2 border-b border-white/10 transition-colors"
               >
                 {link.label}
               </Link>
             ))}
-          </nav>
-
-          {/* Donation CTA Button */}
-          <div>
+            {donationBtn?.href && (
+              <Link
+                href={donationBtn.href}
+                onClick={() => setMobileOpen(false)}
+                className="text-[#F5F1E8] hover:text-[#A58A61] text-sm font-medium uppercase tracking-[0.18em] py-2 border-b border-white/10 transition-colors"
+              >
+                {donationBtn.label}
+              </Link>
+            )}
             <Link
-              href={data.header.donationBtn.href}
-              className="inline-block bg-white text-[#7F0401] hover:text-black hover:bg-gray-100 text-[14px] sm:text-[15px] font-medium px-5 py-1.5 transition-all duration-200"
-              style={{ borderRadius: '0px' }}
+              href={registerHref}
+              onClick={() => setMobileOpen(false)}
+              className="mt-2 inline-flex items-center justify-center bg-[#A58A61] hover:bg-white text-[#171717] text-xs font-semibold uppercase tracking-[0.2em] px-6 py-3.5 transition-colors"
             >
-              {data.header.donationBtn.label}
+              Register Now
             </Link>
-          </div>
+          </nav>
         </div>
-      </div>
+      )}
     </header>
   );
 }

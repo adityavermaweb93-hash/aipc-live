@@ -1,119 +1,125 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { useConference } from '@/context/ConferenceContext';
+import Reveal from './Reveal';
 
 export default function About() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const data = useConference();
-  const slides = data.about.slides;
+  const about = data.about || ({} as any);
+  const slides: string[] = Array.isArray(about.slides) && about.slides.length > 0
+    ? about.slides
+    : ['/assets/Main-Session_Harshit-scaled-2.jpg', '/assets/VAL00001-scaled-2.jpg'];
 
   useEffect(() => {
-    if (!slides || slides.length === 0) return;
+    if (slides.length <= 1) return;
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 5000);
+    }, 5500);
     return () => clearInterval(timer);
-  }, [slides?.length]);
+  }, [slides.length]);
 
   return (
-    <div id="about" className="w-full bg-black text-white overflow-hidden">
-      <section className="flex flex-col lg:flex-row min-h-[70vh] w-full">
-        {/* Left: Image Slider */}
-        <div className="lg:w-1/2 w-full h-[350px] sm:h-[450px] lg:h-auto min-h-[350px] lg:min-h-[70vh] relative overflow-hidden bg-[#1a1a1a]">
-          {slides && slides.map((src, idx) => (
-            <div
-              key={idx}
-              className={`absolute inset-0 bg-cover bg-center transition-all duration-1000 ease-in-out ${
-                idx === currentSlide
-                  ? 'opacity-100 scale-105'
-                  : 'opacity-0 scale-100 pointer-events-none'
-              }`}
-              style={{ backgroundImage: `url('${src}')` }}
-            />
-          ))}
+    <section id="about" className="w-full bg-[#F5F1E8] text-[#171717] py-24 lg:py-32 px-6 sm:px-10">
+      <div className="max-w-[1360px] mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          {/* Left: Split-Image Editorial Frame */}
+          <Reveal className="lg:col-span-6">
+            <div className="relative">
+              <div className="relative aspect-[4/3] lg:aspect-[5/4] w-full overflow-hidden bg-[#171717] border border-[#171717]/10">
+                {slides.map((src, idx) => (
+                  <img
+                    key={idx}
+                    src={src}
+                    alt={`AIPC Conference Fellowship ${idx + 1}`}
+                    className={`absolute inset-0 w-full h-full object-cover transition-all duration-1000 ease-out ${
+                      idx === currentSlide
+                        ? 'opacity-100 scale-100'
+                        : 'opacity-0 scale-105 pointer-events-none'
+                    }`}
+                    loading="lazy"
+                  />
+                ))}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#171717]/40 via-transparent to-transparent pointer-events-none" />
+              </div>
 
-          {/* Dark Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent pointer-events-none z-10" />
-
-          {/* Pagination Dots */}
-          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex gap-2 bg-black/40 px-3 py-1.5 rounded-full">
-            {slides && slides.map((_, idx) => (
-              <button
-                key={idx}
-                onClick={() => setCurrentSlide(idx)}
-                className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                  idx === currentSlide
-                    ? 'bg-[#ff0000] shadow-[0_0_8px_rgba(255,0,0,0.8)]'
-                    : 'bg-white/40'
-                }`}
-                aria-label={`Slide ${idx + 1}`}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* Right: Content Area */}
-        <div className="lg:w-1/2 w-full bg-black flex items-center px-6 sm:px-12 lg:px-16 py-16 lg:py-20">
-          <div className="max-w-[600px] w-full">
-            {/* Pre-title */}
-            <p className="text-[#920b0b] text-[11px] sm:text-[12px] uppercase tracking-[0.4em] font-bold mb-6">
-              {data.about.preTitle}
-            </p>
-
-            {/* Main Heading */}
-            <h2
-              className="text-white text-[2.2rem] sm:text-[3rem] lg:text-[3.5rem] font-bold leading-[1.1] mb-7"
-              style={{ fontFamily: "'Playfair Display', serif" }}
-            >
-              {data.about.mainHeadingPre}
-              <span className="text-[#920b0b] italic">
-                {data.about.mainHeadingSpan}
-              </span>
-              <br />
-              {data.about.mainHeadingPost}
-            </h2>
-
-            {/* Body Text */}
-            <p className="text-[#b3a5a5] text-[15px] sm:text-[16px] leading-[1.8] font-light mb-6">
-              {data.about.p1}
-            </p>
-            <p className="text-[#b3a5a5] text-[15px] sm:text-[16px] leading-[1.8] font-light mb-8">
-              {data.about.p2}
-            </p>
-
-            {/* CTA Button */}
-            <div className="mb-10">
-              <Link
-                href={data.about.secureBtnUrl}
-                className="inline-block bg-[#920b0b] hover:bg-[#b31010] text-white uppercase text-[11px] sm:text-[12px] font-semibold tracking-[0.25em] py-4 px-10 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_20px_rgba(146,11,11,0.3)]"
-                style={{ borderRadius: 0 }}
-              >
-                {data.about.secureBtnText}
-              </Link>
-            </div>
-
-            {/* Stats */}
-            <div className="flex justify-between items-center border-t border-white/10 pt-8 w-full">
-              {data.about.stats.map((stat, idx) => (
-                <div key={idx} className="relative flex-1 pr-4">
-                  <div
-                    className="text-[#920b0b] text-[1.8rem] sm:text-[2.2rem] font-bold leading-none mb-1"
-                    style={{ fontFamily: "'DM Sans', sans-serif" }}
-                  >
-                    {stat.number}
+              {/* Minimal Slide Indicators */}
+              {slides.length > 1 && (
+                <div className="flex items-center justify-between mt-4 pt-3 border-t border-[#171717]/10">
+                  <span className="text-[11px] uppercase tracking-[0.2em] text-[#171717]/60 font-medium">
+                    Equip Indian Churches
+                  </span>
+                  <div className="flex items-center gap-2">
+                    {slides.map((_, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => setCurrentSlide(idx)}
+                        aria-label={`Slide ${idx + 1}`}
+                        className={`h-1.5 transition-all duration-300 ${
+                          idx === currentSlide
+                            ? 'w-7 bg-[#A58A61]'
+                            : 'w-2 bg-[#171717]/20 hover:bg-[#171717]/40'
+                        }`}
+                      />
+                    ))}
                   </div>
-                  <div className="text-[#8c7e7e] text-[10px] uppercase tracking-[0.2em] font-medium">
-                    {stat.label}
-                  </div>
-                  {idx < data.about.stats.length - 1 && (
-                    <div className="absolute right-4 top-1/2 -translate-y-1/2 w-[1px] h-3/4 bg-white/10" />
-                  )}
                 </div>
-              ))}
+              )}
             </div>
-          </div>
+          </Reveal>
+
+          {/* Right: Editorial Text & Mission */}
+          <Reveal delayMs={100} className="lg:col-span-6">
+            <div className="max-w-xl">
+              <div className="flex items-center gap-3 mb-5">
+                <span className="w-8 h-[1px] bg-[#A58A61]" />
+                <p className="text-[#A58A61] text-[11px] uppercase tracking-[0.3em] font-semibold">
+                  {about.preTitle || 'About AIPC'}
+                </p>
+              </div>
+
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-[44px] font-semibold text-[#171717] leading-[1.15] mb-6">
+                {about.mainHeadingPre}
+                <span className="italic text-[#A58A61]">{about.mainHeadingSpan}</span>
+                {about.mainHeadingPost}
+              </h2>
+
+              <div className="space-y-5 text-[#171717]/80 text-[15px] sm:text-base leading-[1.8]">
+                <p>{about.p1}</p>
+                {about.p2 && <p>{about.p2}</p>}
+              </div>
+
+              <div className="mt-8">
+                <Link
+                  href={about.secureBtnUrl || `/registration-${data.meta?.year || '2026'}`}
+                  className="inline-flex items-center gap-2.5 bg-[#171717] hover:bg-[#A58A61] text-white hover:text-[#171717] text-xs font-semibold uppercase tracking-[0.2em] px-8 py-4 transition-all duration-300"
+                >
+                  <span>{about.secureBtnText || 'Secure Your Seat'}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+
+              {/* Editorial Stats */}
+              {Array.isArray(about.stats) && about.stats.length > 0 && (
+                <div className="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-[#171717]/15">
+                  {about.stats.map((stat: any, idx: number) => (
+                    <div key={idx}>
+                      <div className="font-serif text-3xl sm:text-4xl font-semibold text-[#171717] leading-none mb-1.5">
+                        {stat.number}
+                      </div>
+                      <div className="text-[11px] uppercase tracking-[0.2em] text-[#171717]/60 font-medium">
+                        {stat.label}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </Reveal>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }
