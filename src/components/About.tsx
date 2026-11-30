@@ -21,18 +21,20 @@ export default function About() {
     <section id="about" className="w-full bg-[#F5F1E8] text-[#171717] py-24 lg:py-32 px-6 sm:px-10">
       <div className="max-w-[1360px] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left: 4-in-1 Editorial Collage Grid */}
+          {/* Left: Single Unified Frame (4-in-1 Collage) */}
           <Reveal className="lg:col-span-6">
-            <div className="grid grid-cols-2 gap-3 sm:gap-4">
+            <div className="relative aspect-[4/3] lg:aspect-[5/4] w-full overflow-hidden border border-[#171717]/15 bg-[#171717]/15 grid grid-cols-2 grid-rows-2 gap-[2px]">
               {images.map((src, idx) => (
                 <div
                   key={idx}
-                  className={`relative overflow-hidden bg-[#171717] border border-[#171717]/10 group ${
+                  className={`relative w-full h-full overflow-hidden bg-[#171717] group ${
                     images.length === 1
-                      ? 'col-span-2 aspect-[4/3]'
+                      ? 'col-span-2 row-span-2'
+                      : images.length === 2
+                      ? 'row-span-2'
                       : images.length === 3 && idx === 0
-                      ? 'col-span-2 aspect-[16/9]'
-                      : 'aspect-[4/3]'
+                      ? 'col-span-2'
+                      : ''
                   }`}
                 >
                   <img
@@ -41,7 +43,6 @@ export default function About() {
                     className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-[#171717]/10 group-hover:bg-transparent transition-colors duration-300 pointer-events-none" />
                 </div>
               ))}
             </div>
