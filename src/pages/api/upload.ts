@@ -2,6 +2,7 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 import fs from 'fs';
 import path from 'path';
 import { put } from '@vercel/blob';
+import { getAdminSession, hasPermission } from '@/lib/session';
 
 export const config = {
   api: {
@@ -30,6 +31,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   if (req.method !== 'POST') {
     res.setHeader('Allow', ['POST']);
     return res.status(405).json({ error: `Method ${req.method} Not Allowed` });
+  }
+
+  const session = await getAdminSession(req, res);
+  if (!session.user || !hasPermission(session.user.role, 'MEDIA_MANAGER')) {
+    return res.status(403).json({ success: false, error: 'Forbidden: Media Manager or Editor permission required.' });
   }
 
   try {

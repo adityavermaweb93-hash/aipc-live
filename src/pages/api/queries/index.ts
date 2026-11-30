@@ -5,6 +5,7 @@ import {
   deleteQuery,
   getQueryStats,
 } from '@/lib/queriesStore';
+import { getAdminSession, hasPermission } from '@/lib/session';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0, s-maxage=0');
@@ -16,11 +17,23 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(200).end();
   }
 
+  const session = await getAdminSession(req, res);
+  if (!session.user) {
+    return res.status(401).json({ success: false, error: 'Unauthorized: please sign in.' });
+  }
+
   // GET: Return all queries + stats
   if (req.method === 'GET') {
     const queries = await getQueriesAsync();
     const stats = getQueryStats();
     return res.status(200).json({ success: true, queries, stats });
+  }
+
+  if (
+    !hasPermission(session.user.role, 'REGISTRATION_MANAGER') &&
+    !hasPermission(session.user.role, 'EDITOR')
+  ) {
+    return res.status(403).json({ success: false, error: 'Forbidden: insufficient permissions.' });
   }
 
   // PATCH: Update query status, reply notes, etc.

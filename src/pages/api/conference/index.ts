@@ -1,5 +1,6 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { getConferenceData, saveConferenceData } from '@/lib/conferenceStore';
+import { getAdminSession, hasPermission } from '@/lib/session';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0, s-maxage=0');
@@ -17,6 +18,11 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
   }
 
   if (req.method === 'POST') {
+    const session = await getAdminSession(req, res);
+    if (!session.user || !hasPermission(session.user.role, 'EDITOR')) {
+      return res.status(403).json({ success: false, error: 'Forbidden: Editor or Super Admin permission required.' });
+    }
+
     const body = req.body;
     if (!body || !body.data) {
       return res.status(400).json({ success: false, error: 'Invalid payload: missing data field' });

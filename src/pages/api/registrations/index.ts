@@ -6,6 +6,7 @@ import {
   deleteRegistration,
   getRegistrationStats,
 } from '@/lib/registrationsStore';
+import { getAdminSession, hasPermission } from '@/lib/session';
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0, s-maxage=0');
@@ -17,11 +18,23 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
     return res.status(200).end();
   }
 
+  const session = await getAdminSession(req, res);
+  if (!session.user) {
+    return res.status(401).json({ success: false, error: 'Unauthorized: please sign in.' });
+  }
+
   // GET: List all registrations + metrics
   if (req.method === 'GET') {
+    if (!hasPermission(session.user.role, 'VIEWER')) {
+      return res.status(403).json({ success: false, error: 'Forbidden.' });
+    }
     const list = await getRegistrationsAsync();
     const stats = getRegistrationStats();
     return res.status(200).json({ success: true, registrations: list, stats });
+  }
+
+  if (!hasPermission(session.user.role, 'REGISTRATION_MANAGER')) {
+    return res.status(403).json({ success: false, error: 'Forbidden: Registration Manager permission required.' });
   }
 
   // POST: Admin manual attendee creation
