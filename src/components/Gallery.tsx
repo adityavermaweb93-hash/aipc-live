@@ -5,39 +5,30 @@ import Reveal from './Reveal';
 
 export default function Gallery() {
   const data = useConference();
-  const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
+  const [selectedAlbum, setSelectedAlbum] = useState<string>('all');
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const gallery = data.gallery || ({} as any);
   const slides = Array.isArray(gallery.slides) ? gallery.slides : [];
 
-  // Flatten all images across slides for seamless full-screen lightbox navigation
-  const allItems: Array<{ src: string; alt: string }> = slides.flatMap((s: any) => s.items || []);
-
-  const nextSlide = () => {
-    if (slides.length <= 1) return;
-    setCurrentSlideIndex((prev) => (prev + 1) % slides.length);
-  };
-
-  const prevSlide = () => {
-    if (slides.length <= 1) return;
-    setCurrentSlideIndex((prev) => (prev - 1 + slides.length) % slides.length);
-  };
+  const allItems: Array<{ src: string; alt: string; caption?: string; className?: string }> =
+    selectedAlbum === 'all'
+      ? slides.flatMap((s: any) => s.items || [])
+      : slides[Number(selectedAlbum)]?.items || [];
 
   useEffect(() => {
     if (lightboxIndex === null) return;
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setLightboxIndex(null);
-      if (e.key === 'ArrowRight') setLightboxIndex((prev) => (prev !== null ? (prev + 1) % allItems.length : null));
-      if (e.key === 'ArrowLeft') setLightboxIndex((prev) => (prev !== null ? (prev - 1 + allItems.length) % allItems.length : null));
+      if (e.key === 'ArrowRight')
+        setLightboxIndex((prev) => (prev !== null ? (prev + 1) % allItems.length : null));
+      if (e.key === 'ArrowLeft')
+        setLightboxIndex((prev) =>
+          prev !== null ? (prev - 1 + allItems.length) % allItems.length : null
+        );
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
   }, [lightboxIndex, allItems.length]);
-
-  const openLightbox = (src: string) => {
-    const idx = allItems.findIndex((it) => it.src === src);
-    setLightboxIndex(idx >= 0 ? idx : 0);
-  };
 
   return (
     <section
@@ -46,7 +37,7 @@ export default function Gallery() {
     >
       <div className="max-w-[1320px] mx-auto">
         <Reveal>
-          <div className="text-center mb-14 sm:mb-18">
+          <div className="text-center mb-10 sm:mb-14">
             <span className="text-[11px] font-semibold tracking-[0.35em] text-[#A58A61] block mb-3 uppercase">
               {gallery.subtitle || 'HIGHLIGHTS'}
             </span>
@@ -60,68 +51,74 @@ export default function Gallery() {
           </div>
         </Reveal>
 
-        {/* Masonry-Inspired Editorial Grid */}
-        <div className="overflow-hidden">
-          <div
-            className="flex transition-transform duration-700 ease-out"
-            style={{ transform: `translateX(-${currentSlideIndex * 100}%)` }}
-          >
-            {slides.map((slide: any, slideIdx: number) => (
-              <div
-                key={slideIdx}
-                className="w-full flex-shrink-0 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4"
+        {/* Album Filter Tabs */}
+        {slides.length > 1 && (
+          <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
+            <button
+              type="button"
+              onClick={() => setSelectedAlbum('all')}
+              className={`px-4 py-2 text-[11px] uppercase tracking-[0.18em] font-semibold border transition-colors ${
+                selectedAlbum === 'all'
+                  ? 'bg-[#A58A61] text-[#171717] border-[#A58A61]'
+                  : 'border-white/15 text-white/70 hover:border-[#A58A61] hover:text-white'
+              }`}
+            >
+              All Moments
+            </button>
+            {slides.map((s: any, idx: number) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setSelectedAlbum(String(idx))}
+                className={`px-4 py-2 text-[11px] uppercase tracking-[0.18em] font-semibold border transition-colors ${
+                  selectedAlbum === String(idx)
+                    ? 'bg-[#A58A61] text-[#171717] border-[#A58A61]'
+                    : 'border-white/15 text-white/70 hover:border-[#A58A61] hover:text-white'
+                }`}
               >
-                {(slide.items || []).map((item: any, itemIdx: number) => {
-                  const isWide = item.className === 'item-1' || item.className === 'item-5' || itemIdx === 0 || itemIdx === 4;
-                  return (
-                    <button
-                      key={itemIdx}
-                      type="button"
-                      onClick={() => openLightbox(item.src)}
-                      className={`relative overflow-hidden bg-[#1F1F1F] group cursor-pointer text-left border border-white/10 ${
-                        isWide ? 'col-span-2 h-[220px] sm:h-[300px]' : 'col-span-1 h-[220px] sm:h-[300px]'
-                      }`}
-                      aria-label={`View ${item.alt || 'conference photograph'} full screen`}
-                    >
-                      <img
-                        src={item.src}
-                        alt={item.alt || 'AIPC Photograph'}
-                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                        loading="lazy"
-                      />
-                      <div className="absolute inset-0 bg-[#171717]/20 group-hover:bg-[#171717]/40 transition-colors duration-300" />
-                      <div className="absolute bottom-3 right-3 w-9 h-9 bg-[#171717]/80 border border-white/20 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        <Maximize2 className="w-4 h-4 text-[#A58A61]" />
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
+                {s.title || `Album ${idx + 1}`}
+              </button>
             ))}
           </div>
-        </div>
-
-        {/* Slide Controls (when multiple slides exist) */}
-        {slides.length > 1 && (
-          <div className="flex items-center justify-center gap-4 mt-10">
-            <button
-              type="button"
-              onClick={prevSlide}
-              className="w-12 h-12 border border-white/20 hover:border-[#A58A61] hover:bg-[#A58A61] text-white hover:text-[#171717] flex items-center justify-center transition-all duration-300"
-              aria-label="Previous Gallery Slide"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-              type="button"
-              onClick={nextSlide}
-              className="w-12 h-12 border border-white/20 hover:border-[#A58A61] hover:bg-[#A58A61] text-white hover:text-[#171717] flex items-center justify-center transition-all duration-300"
-              aria-label="Next Gallery Slide"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
         )}
+
+        {/* Masonry-Inspired Editorial Grid */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+          {allItems.map((item, itemIdx) => {
+            const isWide =
+              item.className === 'item-1' ||
+              item.className === 'item-5' ||
+              itemIdx % 6 === 0 ||
+              itemIdx % 6 === 4;
+            return (
+              <button
+                key={itemIdx}
+                type="button"
+                onClick={() => setLightboxIndex(itemIdx)}
+                className={`relative overflow-hidden bg-[#1F1F1F] group cursor-pointer text-left border border-white/10 ${
+                  isWide ? 'col-span-2 h-[220px] sm:h-[300px]' : 'col-span-1 h-[220px] sm:h-[300px]'
+                }`}
+                aria-label={`View ${item.alt || 'conference photograph'} full screen`}
+              >
+                <img
+                  src={item.src}
+                  alt={item.alt || 'AIPC Photograph'}
+                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  loading="lazy"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#171717]/80 via-[#171717]/10 to-transparent opacity-60 group-hover:opacity-90 transition-opacity duration-300" />
+                {(item.caption || item.alt) && (
+                  <div className="absolute bottom-3 left-3 right-12 text-xs text-[#F5F1E8]/90 truncate opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    {item.caption || item.alt}
+                  </div>
+                )}
+                <div className="absolute bottom-3 right-3 w-8 h-8 bg-[#171717]/85 border border-white/20 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                  <Maximize2 className="w-3.5 h-3.5 text-[#A58A61]" />
+                </div>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Full-Screen Image Viewer Lightbox */}
@@ -178,9 +175,9 @@ export default function Gallery() {
               alt={allItems[lightboxIndex].alt}
               className="max-h-[78vh] w-auto object-contain border border-white/15 shadow-2xl"
             />
-            <div className="mt-4 flex items-center justify-between w-full text-xs text-[#F5F1E8]/70 tracking-wider uppercase">
-              <span>{allItems[lightboxIndex].alt}</span>
-              <span>
+            <div className="mt-4 flex items-center justify-between w-full text-xs text-[#F5F1E8]/75 tracking-wider uppercase gap-4">
+              <span>{allItems[lightboxIndex].caption || allItems[lightboxIndex].alt}</span>
+              <span className="shrink-0">
                 {lightboxIndex + 1} / {allItems.length}
               </span>
             </div>

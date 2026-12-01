@@ -42,16 +42,16 @@ export default function ArchivePage({ editions }: ArchiveProps) {
       <FloatingNav />
       <Header />
 
-      <main className="min-h-screen bg-[#0a0a0a] text-white pt-24 pb-20">
+      <main className="min-h-screen bg-[#171717] text-white pt-24 pb-20">
         {/* Hero Section */}
         <div className="relative py-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto text-center border-b border-white/10">
-          <span className="text-[#cc0000] text-xs font-bold tracking-[0.2em] uppercase block mb-3">
+          <span className="text-[#A58A61] text-xs font-semibold tracking-[0.28em] uppercase block mb-3">
             HERITAGE &amp; FELLOWSHIP
           </span>
-          <h1 className="text-4xl sm:text-6xl font-bold tracking-tight mb-4 font-serif">
-            Conference <span className="text-[#cc0000] italic">Archives</span>
+          <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight mb-4 font-serif">
+            Conference <span className="text-[#A58A61] italic">Archives</span>
           </h1>
-          <p className="text-gray-300 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
+          <p className="text-[#F5F1E8]/75 max-w-2xl mx-auto text-sm sm:text-base leading-relaxed">
             By God&apos;s grace, the All India Pastors&apos; Conference has brought together hundreds of pastors and church leaders from across India to sit under faithful preaching, pray for one another, and build biblical church fellowships.
           </p>
         </div>

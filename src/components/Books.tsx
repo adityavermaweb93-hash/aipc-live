@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import Link from 'next/link';
+import { Archive, PlayCircle } from 'lucide-react';
 import { useConference } from '@/context/ConferenceContext';
 import Reveal from './Reveal';
 
@@ -74,6 +76,29 @@ export default function Books() {
               />
             </div>
           ))}
+        </div>
+
+        {/* Previous Conference Memories & Video Highlights */}
+        <div className="mt-14 pt-10 border-t border-[#171717]/15 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-sm text-[#171717]/75">
+            Explore past conference editions, themes, and video highlights from 2019 onwards.
+          </p>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/archive"
+              className="inline-flex items-center gap-2 px-5 py-3 bg-[#171717] hover:bg-[#A58A61] text-white hover:text-[#171717] text-xs font-semibold uppercase tracking-[0.18em] transition-colors"
+            >
+              <Archive className="w-3.5 h-3.5" />
+              <span>Previous Editions</span>
+            </Link>
+            <Link
+              href="/watch"
+              className="inline-flex items-center gap-2 px-5 py-3 border border-[#171717]/25 hover:border-[#A58A61] text-[#171717] text-xs font-semibold uppercase tracking-[0.18em] transition-colors"
+            >
+              <PlayCircle className="w-3.5 h-3.5 text-[#A58A61]" />
+              <span>Watch Highlights</span>
+            </Link>
+          </div>
         </div>
       </div>
     </section>

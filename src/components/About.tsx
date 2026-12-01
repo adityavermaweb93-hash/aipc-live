@@ -1,8 +1,53 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { useConference } from '@/context/ConferenceContext';
 import Reveal from './Reveal';
+
+function AnimatedStatValue({ raw }: { raw: string }) {
+  const match = String(raw || '').match(/^(\d+)(.*)$/);
+  const target = match ? parseInt(match[1], 10) : 0;
+  const suffix = match ? match[2] : '';
+  const [val, setVal] = useState(target);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!match || target <= 0) return;
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let started = false;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !started) {
+          started = true;
+          const start = performance.now();
+          const duration = 900;
+          const tick = (now: number) => {
+            const p = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            setVal(Math.round(target * eased));
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.3 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [target]);
+
+  if (!match) return <>{raw}</>;
+  return (
+    <span ref={ref}>
+      {val}
+      {suffix}
+    </span>
+  );
+}
 
 export default function About() {
   const data = useConference();
@@ -87,13 +132,13 @@ export default function About() {
                 </Link>
               </div>
 
-              {/* Editorial Stats */}
+              {/* Animated Editorial Stats */}
               {Array.isArray(about.stats) && about.stats.length > 0 && (
                 <div className="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-[#171717]/15">
                   {about.stats.map((stat: any, idx: number) => (
                     <div key={idx}>
                       <div className="font-serif text-3xl sm:text-4xl font-semibold text-[#171717] leading-none mb-1.5">
-                        {stat.number}
+                        <AnimatedStatValue raw={stat.number} />
                       </div>
                       <div className="text-[11px] uppercase tracking-[0.2em] text-[#171717]/60 font-medium">
                         {stat.label}

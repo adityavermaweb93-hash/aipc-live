@@ -13,28 +13,28 @@ export default function WatchPage() {
         <title>{`Watch Live – AIPC ${data.meta.year}`}</title>
       </Head>
 
-      <div className="bg-[#09090d] text-white min-h-screen flex flex-col">
+      <div className="bg-[#171717] text-white min-h-screen flex flex-col">
         {/* Top bar */}
-        <header className="h-14 bg-[#131318] border-b border-white/10 px-6 flex items-center justify-between z-20">
+        <header className="h-14 bg-[#171717] border-b border-white/10 px-6 flex items-center justify-between z-20">
           <div className="flex items-center gap-4">
             <Link href="/" className="flex items-center gap-2">
               <img src="/assets/AIPC-White-1.png" alt="AIPC" className="h-6 w-auto" />
             </Link>
-            <span className="text-xs bg-[#7F0401] px-2.5 py-0.5 rounded text-white font-bold uppercase tracking-wider animate-pulse">
-              Live Stream
+            <span className="text-xs bg-[#A58A61] px-2.5 py-0.5 text-[#171717] font-semibold uppercase tracking-wider">
+              Highlights &amp; Stream
             </span>
           </div>
 
           <div className="flex items-center gap-4">
             <button
               onClick={() => setChatOpen(!chatOpen)}
-              className="text-xs font-bold uppercase tracking-wider px-3 py-1.5 border border-white/20 hover:bg-white/10 transition-colors"
+              className="text-xs font-semibold uppercase tracking-wider px-3 py-1.5 border border-white/20 hover:border-[#A58A61] transition-colors"
             >
               {chatOpen ? 'Hide Chat' : 'Show Chat'}
             </button>
             <Link
               href="/"
-              className="text-xs font-bold uppercase tracking-wider px-3 py-1.5 bg-[#7F0401] hover:bg-[#9e0502] transition-colors"
+              className="text-xs font-semibold uppercase tracking-wider px-3 py-1.5 bg-[#A58A61] text-[#171717] hover:bg-white transition-colors"
             >
               Back to Home
             </Link>

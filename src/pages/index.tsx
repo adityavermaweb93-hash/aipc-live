@@ -7,6 +7,7 @@ import FloatingNav from '@/components/FloatingNav';
 import AnnouncementBanner from '@/components/AnnouncementBanner';
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
+import Countdown from '@/components/Countdown';
 import About from '@/components/About';
 import Theme from '@/components/Theme';
 import Speakers from '@/components/Speakers';
@@ -19,6 +20,7 @@ import Venue from '@/components/Venue';
 import Faq from '@/components/Faq';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
+import MobileFloatingCta from '@/components/MobileFloatingCta';
 
 const SECTION_COMPONENTS: Record<string, React.ComponentType> = {
   hero: Hero,
@@ -80,14 +82,18 @@ export default function Home() {
               ? 'hidden md:block'
               : '';
             return (
-              <div key={sec.key} className={visibilityClass || undefined}>
-                <Comp />
-              </div>
+              <React.Fragment key={sec.key}>
+                <div className={visibilityClass || undefined}>
+                  <Comp />
+                </div>
+                {sec.key === 'hero' && <Countdown />}
+              </React.Fragment>
             );
           })
         ) : (
           <>
             <Hero />
+            <Countdown />
             <About />
             <Theme />
             <Speakers />
@@ -105,6 +111,7 @@ export default function Home() {
 
       {/* Footer */}
       <Footer />
+      <MobileFloatingCta />
     </>
   );
 }

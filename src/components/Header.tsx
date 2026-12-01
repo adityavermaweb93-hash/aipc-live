@@ -6,6 +6,7 @@ import { useConference } from '@/context/ConferenceContext';
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeHash, setActiveHash] = useState('');
   const data = useConference();
 
   useEffect(() => {
@@ -14,6 +15,26 @@ export default function Header() {
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const sectionIds = ['about', 'theme', 'speakers', 'schedule', 'pricing', 'gallery', 'venue', 'faq', 'contact'];
+    const observers: IntersectionObserver[] = [];
+
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (!el || typeof IntersectionObserver === 'undefined') return;
+      const obs = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) setActiveHash(`#${id}`);
+        },
+        { rootMargin: '-40% 0px -45% 0px' }
+      );
+      obs.observe(el);
+      observers.push(obs);
+    });
+
+    return () => observers.forEach((o) => o.disconnect());
   }, []);
 
   const navLinks = data.header?.navLinks || [
@@ -47,15 +68,20 @@ export default function Header() {
 
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex items-center gap-8">
-          {navLinks.map((link, idx) => (
-            <Link
-              key={idx}
-              href={link.href}
-              className="text-[#F5F1E8]/85 hover:text-[#A58A61] text-[12px] font-medium uppercase tracking-[0.18em] transition-colors duration-200"
-            >
-              {link.label}
-            </Link>
-          ))}
+          {navLinks.map((link, idx) => {
+            const isActive = link.href.startsWith('#') && activeHash === link.href;
+            return (
+              <Link
+                key={idx}
+                href={link.href}
+                className={`text-[12px] font-medium uppercase tracking-[0.18em] transition-colors duration-200 ${
+                  isActive ? 'text-[#A58A61]' : 'text-[#F5F1E8]/85 hover:text-[#A58A61]'
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
           {donationBtn?.href && (
             <Link
               href={donationBtn.href}
@@ -72,7 +98,7 @@ export default function Header() {
             href={registerHref}
             className="hidden sm:inline-flex items-center justify-center bg-[#A58A61] hover:bg-white text-[#171717] text-[11px] font-semibold uppercase tracking-[0.2em] px-6 py-2.5 transition-all duration-300"
           >
-            Register
+            Register Now
           </Link>
 
           <button

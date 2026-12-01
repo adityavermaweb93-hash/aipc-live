@@ -120,6 +120,14 @@ export default function Footer() {
                   WhatsApp
                 </a>
               )}
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(`All India Pastors' Conference (AIPC ${meta.year || '2029'}) — https://aipc-live-qf6u.vercel.app/`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#A58A61] transition-colors"
+              >
+                Share
+              </a>
             </div>
           </div>
         </div>
