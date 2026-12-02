@@ -21,6 +21,7 @@ import Faq from '@/components/Faq';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import MobileFloatingCta from '@/components/MobileFloatingCta';
+import ConferencePopup from '@/components/ConferencePopup';
 
 const SECTION_COMPONENTS: Record<string, React.ComponentType> = {
   hero: Hero,
@@ -112,6 +113,7 @@ export default function Home() {
       {/* Footer */}
       <Footer />
       <MobileFloatingCta />
+      <ConferencePopup />
     </>
   );
 }
